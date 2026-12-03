@@ -28,6 +28,9 @@ public sealed class FlowerPreset
     public bool PaleCentre { get; set; }
     public float Frill { get; set; } = 1;
     public float FrillLength { get; set; } = 1;
+    public float FrillWidth { get; set; } = 1;
+    public float FrillSpread { get; set; } = 1;
+    public int Layers { get; set; } = 5;
 }
 
 public sealed class RingSettings
@@ -51,7 +54,7 @@ public sealed class FlowerSettings
     [
         new() { Name = "Deep", Head = [-11.5f, 20, 6], Radius = 11.2f, TiltDegrees = 50, YawDegrees = -12, PhaseOffset = 0.00f, RampBias = -0.04f, RampSpan = 0.5f, Frill = 0.55f, FrillLength = 0.9f },
         new() { Name = "Classic", Head = [-1, 32, -8], Radius = 11.2f, TiltDegrees = 55, PhaseOffset = 0.36f, RampBias = 0.10f, RampSpan = 0.85f },
-        new() { Name = "Blush", Head = [15, 21, 3], Radius = 11.2f, TiltDegrees = 52, YawDegrees = 16, PhaseOffset = 0.68f, RampBias = 0.25f, RampSpan = 0.75f, PaleCentre = true, Frill = 1.2f, FrillLength = 1.15f },
+        new() { Name = "Blush", Head = [15, 21, 3], Radius = 11.2f, TiltDegrees = 52, YawDegrees = 16, PhaseOffset = 0.68f, RampBias = 0.2f, RampSpan = 0.65f, PaleCentre = true, Frill = 1.7f, FrillLength = 1.25f, FrillWidth = 0.78f, FrillSpread = 1.45f, Layers = 2 },
     ];
     public RingSettings[] Rings { get; set; } =
     [

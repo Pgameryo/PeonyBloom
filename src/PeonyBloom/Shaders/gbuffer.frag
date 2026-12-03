@@ -37,6 +37,7 @@ void main() {
         float t = 0.6 * pow(u, 1.5) + 0.25 * (1.0 - p.ringDepth01) + 0.12 * edge + (inner ? 0.0 : 0.1) + streak + p.colorJitter;
         if (p.type == T_PETALOID) t = 0.05 + 0.75 * pow(u, 1.8) + 0.2 * edge + streak + 2.0 * p.colorJitter;
         lab = petalRamp(p.colorBias + saturate(t) * p.colorSpan);
+        lab = mix(lab, vec3(0.96, uPetalRamp[5].yz * 0.6), p.extra1 * smoothstep(0.15, 0.85, u));
     }
     oAlbedo = vec4(max(oklabToLinear(lab), 0.0), edge);
     oNormal = vec4(n, -vPosView.z);

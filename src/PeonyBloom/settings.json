@@ -138,7 +138,10 @@
         "rampSpan": 0.5,
         "paleCentre": false,
         "frill": 0.55,
-        "frillLength": 0.9
+        "frillLength": 0.9,
+        "frillWidth": 1,
+        "frillSpread": 1,
+        "layers": 5
       },
       {
         "name": "Classic",
@@ -155,7 +158,10 @@
         "rampSpan": 0.85,
         "paleCentre": false,
         "frill": 1,
-        "frillLength": 1
+        "frillLength": 1,
+        "frillWidth": 1,
+        "frillSpread": 1,
+        "layers": 5
       },
       {
         "name": "Blush",
@@ -168,11 +174,14 @@
         "tiltDegrees": 52,
         "yawDegrees": 16,
         "phaseOffset": 0.68,
-        "rampBias": 0.25,
-        "rampSpan": 0.75,
+        "rampBias": 0.2,
+        "rampSpan": 0.65,
         "paleCentre": true,
-        "frill": 1.2,
-        "frillLength": 1.15
+        "frill": 1.7,
+        "frillLength": 1.25,
+        "frillWidth": 0.78,
+        "frillSpread": 1.45,
+        "layers": 2
       }
     ],
     "rings": [

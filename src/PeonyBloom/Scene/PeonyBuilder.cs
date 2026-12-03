@@ -47,11 +47,13 @@ public static class PeonyBuilder
         var petals = new List<PetalInfo>();
         var poses = new List<PetalPose>();
         int last = fs.Rings.Length - 1;
+        float innerBud = 0;
 
         for (int r = 0; r <= last; r++)
         {
             var ring = fs.Rings[r];
             bool oid = r == last;
+            if (!oid && r >= fp.Layers) continue;
             var rr = Rng.Substream(seed, f, 10000 + r);
             int n = rr.Int(ring.Count[0], ring.Count[1]);
             if (oid) n = (int)(n * fp.Frill);
@@ -62,20 +64,22 @@ public static class PeonyBuilder
                 float len = R * g.Range(ring.Length) * g.Range(0.92f, 1.08f);
                 float half = R * g.Range(ring.Width) * 0.5f * g.Range(0.92f, 1.08f);
                 float az = i * MathF.Tau / n + r * GoldenAngle + g.Range(-6, 6) * Deg;
-                float tilt = g.Range(ring.TiltDegrees) * Deg, attachR = 0.04f * R * (last - r), attachH = 0.015f * R * r;
+                float tilt = g.Range(ring.TiltDegrees) * Deg, attachR = 0.04f * R * (fp.Layers - r), attachH = 0.015f * R * r;
                 if (oid)
                 {
-                    float cos = Lerp(1, MathF.Cos(fs.DomeDegrees * Deg), (i + 0.5f) / n), theta = MathF.Acos(cos);
+                    float cos = Lerp(1, MathF.Cos(fs.DomeDegrees * fp.FrillSpread * Deg), (i + 0.5f) / n), theta = MathF.Acos(cos);
                     az = i * GoldenAngle;
-                    tilt = theta + g.Range(-12, 12) * Deg;
+                    tilt = theta * 0.85f + g.Range(-12, 12) * Deg;
                     attachR = fs.DomeRadius * R * MathF.Sin(theta);
                     attachH = fs.DomeRadius * R * cos;
                     len *= fp.FrillLength;
+                    half *= fp.FrillWidth;
                 }
 
                 float span = fs.BudWrapDegrees * Deg, shell = (n - 1 - i) / (float)n;
                 float budR = R * Math.Min(fs.BudRadius, 0.92f * ring.Length[0] / span) * (1 - 0.08f * shell);
-                float budScale = oid ? 0.32f : budR * span / len;
+                float budScale = oid ? Math.Max(1.5f * innerBud - 0.3f * fs.DomeRadius * R, 0.1f * R) / len : budR * span / len;
+                if (!oid) innerBud = budR;
 
                 petals.Add(new PetalInfo
                 {
@@ -86,17 +90,17 @@ public static class PeonyBuilder
                         Azimuth = az, AttachRadius = attachR, AttachHeight = attachH, Seed = g.Range(0, 60),
                         L = len, W = half, RuffleFreq = g.Range(1.3f, 2.2f),
                         RuffleAmp = ring.Ruffle * R, EdgeRuffle = ring.Ruffle * R * 0.35f, CrinkleAmp = ring.Crinkle * R,
-                        FringeAmp = ring.Fringe, FringeTeeth = g.Range(1.2f, 2.6f), NotchDepth = oid ? 0 : g.Range(0, 0.12f),
+                        FringeAmp = ring.Fringe * (oid && fp.PaleCentre ? 4 : 1), FringeTeeth = g.Range(1.2f, 2.6f), NotchDepth = oid ? 0 : g.Range(0, 0.12f),
                         Extra0 = ring.Roll * g.Range(0.5f, 1.5f), FlutterPhase = g.Range(0, MathF.Tau),
                         Thickness = Lerp(0.25f, 0.45f, depth), Scale = 1, Fade = 1, TextSlot = -1,
-                        ColorBias = oid && fp.PaleCentre ? 0.6f : fp.RampBias, ColorSpan = oid && fp.PaleCentre ? 0.5f : fp.RampSpan,
-                        ColorJitter = g.Range(-0.06f, 0.06f), RingDepth01 = depth,
+                        ColorBias = oid && fp.PaleCentre ? 0.35f : fp.RampBias, ColorSpan = oid && fp.PaleCentre ? 0.5f : fp.RampSpan,
+                        ColorJitter = g.Range(-0.06f, 0.06f), RingDepth01 = depth, Extra1 = oid && fp.PaleCentre ? 1 : 0, Emissive = oid && fp.PaleCentre ? 0.03f : 0,
                         Type = (int)(oid ? PartType.Petaloid : PartType.Petal), RingIndex = r, FlowerId = f, PartId = petals.Count,
                     },
                 });
                 poses.Add(new PetalPose
                 {
-                    Delay = oid ? r * 0.085f + g.Range(0, 0.06f) : (r + shell) * 0.085f, Dur = oid ? g.Range(0.5f, 0.75f) : 0.48f,
+                    Delay = oid ? Math.Min(r, fp.Layers) * 0.085f + g.Range(0, 0.06f) : (r + shell) * 0.085f, Dur = oid ? g.Range(0.5f, 0.75f) : 0.48f,
                     CloseDelay = (1 - depth) * 0.33f + (oid ? g.Range(0, 0.07f) : 0.06f * (1 - shell)),
                     BudTilt = oid ? tilt * 0.25f : 90 * Deg, OpenTilt = tilt,
                     BudCurl = oid ? -0.3f : -span, OpenCurl = ring.CurlDegrees * Deg * g.Range(0.8f, 1.2f),
