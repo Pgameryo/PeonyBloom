@@ -18,6 +18,8 @@ public sealed class App(Options o)
     GL _gl = null!;
     Renderer _r = null!;
     World _world = null!;
+    Hud _hud = null!;
+    double _frameTime = 1 / 60.0;
     InputState _input;
     readonly Recorder _recorder = new();
     double _acc, _poll;
@@ -49,6 +51,7 @@ public sealed class App(Options o)
     {
         _gl = GL.GetApi(_win);
         _r = new(_gl);
+        _hud = new(_gl);
         _r.Ctx.Cam = _cam;
         _r.Ctx.DebugView = o.DebugView ?? _settings.Current.Debug.StartDebugView;
         _r.Ctx.S = _settings.Current;
@@ -73,6 +76,9 @@ public sealed class App(Options o)
         _world.Emit(_r.Ctx.Frame, _cam);
         _r.Ctx.Time = _world.Time;
         _r.Render(w, h);
+        var r = _r.Ctx.S.Render;
+        if (_r.Ctx.S.Debug.ShowHud)
+            _hud.Draw(_r.Ctx, [$"{1 / _frameTime:F0} fps  {_frameTime * 1000:F1} ms", $"{w / r.CellWidth} x {h / r.CellHeight} cells  speed x{_timeScale}", _r.Ctx.DebugView]);
     }
 
     void Bind()
@@ -172,6 +178,7 @@ public sealed class App(Options o)
             _world.Step(_input, _cam, _paused ? 0 : _timeScale);
             _input.LeftClicked = false; _input.Wheel = 0;
         }
+        _frameTime += (dt - _frameTime) * 0.05;
         Draw(size.X, size.Y);
         _recorder.Frame(_r.Ctx, dt);
         _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, _r.Ctx.Final.Fbo);

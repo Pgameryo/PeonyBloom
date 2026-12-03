@@ -18,7 +18,7 @@ public sealed class Camera
     public float Aspect = 16f / 9f;
     public float OrbitYaw, OrbitPitch, Zoom = 1;
 
-    public void FrameVertical() { Target = new(1, 9, 0); Distance = 124; }
+    public void FrameVertical() { Target = new(1, 9, 0); Distance = 138; }
 
     public Vector3 Eye => Target + Distance * Zoom * new Vector3(
         MathF.Sin(Yaw + OrbitYaw) * MathF.Cos(Pitch + OrbitPitch), MathF.Sin(Pitch + OrbitPitch),
