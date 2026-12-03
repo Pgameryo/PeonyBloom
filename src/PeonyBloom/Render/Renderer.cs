@@ -56,6 +56,7 @@ public sealed class Renderer
         (Ctx.Width, Ctx.Height) = (w, h);
         Ctx.Cam.Aspect = w / (float)h;
         Ctx.GBuffer.Size(w, h); Ctx.Lit.Size(w, h); Ctx.Composed.Size(w, h); Ctx.Final.Size(w, h);
+        // pass order matters
         _gbuffer.Upload(Ctx);
         _shadow.Render(Ctx);
         _gbuffer.Render(Ctx);

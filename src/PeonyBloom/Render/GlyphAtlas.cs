@@ -96,6 +96,7 @@ public sealed unsafe class GlyphAtlas(GL gl)
         return v;
     }
 
+    // slow, so cached on disk
     static float[] LoadShapes(SKTypeface face, int cellW, int cellH)
     {
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PeonyBloom",

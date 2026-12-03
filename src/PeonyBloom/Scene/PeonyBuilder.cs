@@ -65,6 +65,7 @@ public static class PeonyBuilder
                 float half = R * g.Range(ring.Width) * 0.5f * g.Range(0.92f, 1.08f);
                 float az = i * MathF.Tau / n + r * GoldenAngle + g.Range(-6, 6) * Deg;
                 float tilt = g.Range(ring.TiltDegrees) * Deg, attachR = 0.04f * R * (fp.Layers - r), attachH = 0.015f * R * r;
+                // centre frills
                 if (oid)
                 {
                     float cos = Lerp(1, MathF.Cos(fs.DomeDegrees * fp.FrillSpread * Deg), (i + 0.5f) / n), theta = MathF.Acos(cos);
@@ -76,6 +77,7 @@ public static class PeonyBuilder
                     half *= fp.FrillWidth;
                 }
 
+                // closed bud
                 float span = fs.BudWrapDegrees * Deg, shell = (n - 1 - i) / (float)n;
                 float budR = R * Math.Min(fs.BudRadius, 0.92f * ring.Length[0] / span) * (1 - 0.08f * shell);
                 float budScale = oid ? Math.Max(1.5f * innerBud - 0.3f * fs.DomeRadius * R, 0.1f * R) / len : budR * span / len;
@@ -112,6 +114,7 @@ public static class PeonyBuilder
 
         var extras = new List<PartParams>();
         var extraPoses = new List<PetalPose>();
+        // sepals
         for (int i = 0; i < fs.Sepals; i++)
         {
             var g = Rng.Substream(seed, f, 20000 + i);
@@ -128,6 +131,7 @@ public static class PeonyBuilder
                 BudCup = half / budR, OpenCup = 0.35f, BudScale = 1,
             });
         }
+        // stamens
         int stamens = Rng.Substream(seed, f, 30000).Int(fs.Stamens[0], fs.Stamens[1]);
         for (int i = 0; i < stamens; i++)
         {

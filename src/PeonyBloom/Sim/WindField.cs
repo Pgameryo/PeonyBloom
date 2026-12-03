@@ -22,6 +22,7 @@ public sealed class WindField(ulong seed)
     public void Step(float dt, WindSettings s, Camera cam, bool enabled)
     {
         float travel = Math.Clamp(s.GustSeconds, 0.5f, 60);
+        // next gust
         if (_untilGust <= 0)
         {
             if (_t > 0) (_gustX, _gustPower) = (-HalfWidth - 2 * GustWidth, _rng.Range(s.GustStrength.Lo(1.5f), s.GustStrength.Hi(2.5f)));

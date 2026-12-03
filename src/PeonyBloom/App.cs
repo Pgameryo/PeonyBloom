@@ -117,6 +117,7 @@ public sealed class App(Options o)
             }
             return;
         }
+        // hotkeys
         switch (key)
         {
             case Key.Escape: _win.Close(); break;
