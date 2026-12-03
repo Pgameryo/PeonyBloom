@@ -130,7 +130,7 @@
           20,
           6
         ],
-        "radius": 12,
+        "radius": 11.2,
         "tiltDegrees": 50,
         "yawDegrees": -12,
         "phaseOffset": 0,
@@ -147,7 +147,7 @@
           32,
           -8
         ],
-        "radius": 12,
+        "radius": 11.2,
         "tiltDegrees": 55,
         "yawDegrees": 0,
         "phaseOffset": 0.36,
@@ -164,7 +164,7 @@
           21,
           3
         ],
-        "radius": 12,
+        "radius": 11.2,
         "tiltDegrees": 52,
         "yawDegrees": 16,
         "phaseOffset": 0.68,
@@ -196,7 +196,7 @@
         ],
         "curlDegrees": -38,
         "cup": 0.4,
-        "ruffle": 0.1,
+        "ruffle": 0.055,
         "roll": 0.15,
         "crinkle": 0,
         "fringe": 0
@@ -221,7 +221,7 @@
         ],
         "curlDegrees": -62,
         "cup": 0.7,
-        "ruffle": 0.075,
+        "ruffle": 0.04,
         "roll": 0.1,
         "crinkle": 0,
         "fringe": 0
@@ -246,7 +246,7 @@
         ],
         "curlDegrees": -70,
         "cup": 0.75,
-        "ruffle": 0.065,
+        "ruffle": 0.035,
         "roll": 0.08,
         "crinkle": 0,
         "fringe": 0
@@ -271,7 +271,7 @@
         ],
         "curlDegrees": -70,
         "cup": 0.75,
-        "ruffle": 0.055,
+        "ruffle": 0.03,
         "roll": 0.08,
         "crinkle": 0,
         "fringe": 0
@@ -296,7 +296,7 @@
         ],
         "curlDegrees": -60,
         "cup": 0.7,
-        "ruffle": 0.04,
+        "ruffle": 0.022,
         "roll": 0.08,
         "crinkle": 0.02,
         "fringe": 0.04

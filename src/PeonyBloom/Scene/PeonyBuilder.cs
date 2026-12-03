@@ -7,7 +7,7 @@ namespace PeonyBloom.Scene;
 public struct PetalPose
 {
     public float Delay, Dur, CloseDelay;
-    public float BudTilt, OpenTilt, BudCurl, OpenCurl, BudCup, OpenCup, BudTwist, OpenTwist, BudScale;
+    public float BudTilt, OpenTilt, BudCurl, OpenCurl, BudCup, OpenCup, BudTwist, OpenTwist, BudScale, BudAttach;
 
     public readonly void Apply(ref PartParams p, in PartParams shape, float o, float size)
     {
@@ -16,12 +16,12 @@ public struct PetalPose
         p.CupDepth = Lerp(BudCup, OpenCup, o);
         p.Twist = Lerp(BudTwist, OpenTwist, o);
         p.Scale = Lerp(BudScale, 1, 1 - (1 - o) * (1 - o)) * size;
-        p.RuffleAmp = shape.RuffleAmp * Lerp(0.1f, 1, o);
-        p.EdgeRuffle = shape.EdgeRuffle * Lerp(0.1f, 1, o);
-        p.CrinkleAmp = shape.CrinkleAmp * Lerp(1.4f, 1, o);
+        p.RuffleAmp = shape.RuffleAmp * o;
+        p.EdgeRuffle = shape.EdgeRuffle * o;
+        p.CrinkleAmp = shape.CrinkleAmp * o;
         p.Extra0 = shape.Extra0 * o;
-        p.AttachRadius = shape.AttachRadius * Lerp(0.5f, 1, o) * size;
-        p.AttachHeight = shape.AttachHeight * size;
+        p.AttachRadius = shape.AttachRadius * Lerp(BudAttach, 1, o) * size;
+        p.AttachHeight = shape.AttachHeight * Lerp(BudAttach, 1, o) * size;
     }
 }
 
@@ -62,7 +62,7 @@ public static class PeonyBuilder
                 float len = R * g.Range(ring.Length) * g.Range(0.92f, 1.08f);
                 float half = R * g.Range(ring.Width) * 0.5f * g.Range(0.92f, 1.08f);
                 float az = i * MathF.Tau / n + r * GoldenAngle + g.Range(-6, 6) * Deg;
-                float tilt = g.Range(ring.TiltDegrees) * Deg, attachR = 0.05f * R, attachH = 0.015f * R * r;
+                float tilt = g.Range(ring.TiltDegrees) * Deg, attachR = 0.04f * R * (last - r), attachH = 0.015f * R * r;
                 if (oid)
                 {
                     float cos = Lerp(1, MathF.Cos(fs.DomeDegrees * Deg), (i + 0.5f) / n), theta = MathF.Acos(cos);
@@ -73,9 +73,9 @@ public static class PeonyBuilder
                     len *= fp.FrillLength;
                 }
 
-                float span = fs.BudWrapDegrees * Deg;
-                float budR = Math.Min(fs.BudRadius * R * (1 - 0.05f * r), 0.95f * len / span) * (1 - 0.045f * (i * 3 % n) / n);
-                float budScale = oid ? 0.5f : budR * span / len;
+                float span = fs.BudWrapDegrees * Deg, shell = (n - 1 - i) / (float)n;
+                float budR = R * Math.Min(fs.BudRadius, 0.92f * ring.Length[0] / span) * (1 - 0.08f * shell);
+                float budScale = oid ? 0.32f : budR * span / len;
 
                 petals.Add(new PetalInfo
                 {
@@ -96,12 +96,12 @@ public static class PeonyBuilder
                 });
                 poses.Add(new PetalPose
                 {
-                    Delay = r * 0.085f + g.Range(0, 0.06f), Dur = oid ? g.Range(0.5f, 0.75f) : g.Range(0.44f, 0.52f),
-                    CloseDelay = (1 - depth) * 0.33f + g.Range(0, 0.07f),
+                    Delay = oid ? r * 0.085f + g.Range(0, 0.06f) : (r + shell) * 0.085f, Dur = oid ? g.Range(0.5f, 0.75f) : 0.48f,
+                    CloseDelay = (1 - depth) * 0.33f + (oid ? g.Range(0, 0.07f) : 0.06f * (1 - shell)),
                     BudTilt = oid ? tilt * 0.25f : 90 * Deg, OpenTilt = tilt,
                     BudCurl = oid ? -0.3f : -span, OpenCurl = ring.CurlDegrees * Deg * g.Range(0.8f, 1.2f),
                     BudCup = oid ? 0.5f : half * budScale / budR, OpenCup = ring.Cup * g.Range(0.85f, 1.15f),
-                    BudTwist = 0.1f, OpenTwist = (oid ? g.Range(-15, 15) : g.Range(2, 12)) * Deg, BudScale = budScale,
+                    OpenTwist = (oid ? g.Range(-15, 15) : g.Range(16, 20)) * Deg, BudScale = budScale, BudAttach = oid ? 0.3f : 0,
                 });
             }
         }

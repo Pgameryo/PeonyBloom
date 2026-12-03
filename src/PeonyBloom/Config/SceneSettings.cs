@@ -49,17 +49,17 @@ public sealed class FlowerSettings
 {
     public FlowerPreset[] Presets { get; set; } =
     [
-        new() { Name = "Deep", Head = [-11.5f, 20, 6], Radius = 12, TiltDegrees = 50, YawDegrees = -12, PhaseOffset = 0.00f, RampBias = -0.04f, RampSpan = 0.5f, Frill = 0.55f, FrillLength = 0.9f },
-        new() { Name = "Classic", Head = [-1, 32, -8], Radius = 12, TiltDegrees = 55, PhaseOffset = 0.36f, RampBias = 0.10f, RampSpan = 0.85f },
-        new() { Name = "Blush", Head = [15, 21, 3], Radius = 12, TiltDegrees = 52, YawDegrees = 16, PhaseOffset = 0.68f, RampBias = 0.25f, RampSpan = 0.75f, PaleCentre = true, Frill = 1.2f, FrillLength = 1.15f },
+        new() { Name = "Deep", Head = [-11.5f, 20, 6], Radius = 11.2f, TiltDegrees = 50, YawDegrees = -12, PhaseOffset = 0.00f, RampBias = -0.04f, RampSpan = 0.5f, Frill = 0.55f, FrillLength = 0.9f },
+        new() { Name = "Classic", Head = [-1, 32, -8], Radius = 11.2f, TiltDegrees = 55, PhaseOffset = 0.36f, RampBias = 0.10f, RampSpan = 0.85f },
+        new() { Name = "Blush", Head = [15, 21, 3], Radius = 11.2f, TiltDegrees = 52, YawDegrees = 16, PhaseOffset = 0.68f, RampBias = 0.25f, RampSpan = 0.75f, PaleCentre = true, Frill = 1.2f, FrillLength = 1.15f },
     ];
     public RingSettings[] Rings { get; set; } =
     [
-        new() { Name = "guard", Count = [6, 7], Length = [0.98f, 1.08f], Width = [0.9f, 1.0f], TiltDegrees = [99, 107], CurlDegrees = -38, Cup = 0.4f, Ruffle = 0.1f, Roll = 0.15f },
-        new() { Name = "outerMiddle", Count = [8, 9], Length = [0.88f, 0.94f], Width = [0.76f, 0.84f], TiltDegrees = [84, 91], CurlDegrees = -62, Cup = 0.7f, Ruffle = 0.075f, Roll = 0.1f },
-        new() { Name = "middle", Count = [9, 10], Length = [0.78f, 0.84f], Width = [0.62f, 0.7f], TiltDegrees = [76, 83], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.065f, Roll = 0.08f },
-        new() { Name = "innerMiddle", Count = [9, 10], Length = [0.66f, 0.72f], Width = [0.5f, 0.58f], TiltDegrees = [68, 76], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.055f, Roll = 0.08f },
-        new() { Name = "inner", Count = [10, 12], Length = [0.56f, 0.64f], Width = [0.36f, 0.44f], TiltDegrees = [60, 70], CurlDegrees = -60, Cup = 0.7f, Ruffle = 0.04f, Roll = 0.08f, Crinkle = 0.02f, Fringe = 0.04f },
+        new() { Name = "guard", Count = [6, 7], Length = [0.98f, 1.08f], Width = [0.9f, 1.0f], TiltDegrees = [99, 107], CurlDegrees = -38, Cup = 0.4f, Ruffle = 0.055f, Roll = 0.15f },
+        new() { Name = "outerMiddle", Count = [8, 9], Length = [0.88f, 0.94f], Width = [0.76f, 0.84f], TiltDegrees = [84, 91], CurlDegrees = -62, Cup = 0.7f, Ruffle = 0.04f, Roll = 0.1f },
+        new() { Name = "middle", Count = [9, 10], Length = [0.78f, 0.84f], Width = [0.62f, 0.7f], TiltDegrees = [76, 83], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.035f, Roll = 0.08f },
+        new() { Name = "innerMiddle", Count = [9, 10], Length = [0.66f, 0.72f], Width = [0.5f, 0.58f], TiltDegrees = [68, 76], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.03f, Roll = 0.08f },
+        new() { Name = "inner", Count = [10, 12], Length = [0.56f, 0.64f], Width = [0.36f, 0.44f], TiltDegrees = [60, 70], CurlDegrees = -60, Cup = 0.7f, Ruffle = 0.022f, Roll = 0.08f, Crinkle = 0.02f, Fringe = 0.04f },
         new() { Name = "petaloid", Count = [40, 46], Length = [0.4f, 0.5f], Width = [0.26f, 0.34f], CurlDegrees = -25, Cup = 0.6f, Ruffle = 0.02f, Roll = 0.1f, Crinkle = 0.01f, Fringe = 0.03f },
     ];
     public float BudRadius { get; set; } = 0.36f;

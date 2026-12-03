@@ -38,7 +38,7 @@ vec3 petalPoint(Part p, float u, float v) {
     }
     bend += p.flutterAmp * 0.1 * sin(uTime * 38.0 + p.flutterPhase + u * 3.0) * u * u;
 
-    float tw = p.twist * u;
+    float tw = p.twist * (p.type == T_LEAF ? u : smoothstep(0.0, 0.3, u));
     vec3 s2 = cos(tw) * side + sin(tw) * n, n2 = cos(tw) * n - sin(tw) * side;
     return radial * (p.attachRadius + arc.x) + up * (p.attachHeight + arc.y) + s2 * across + n2 * bend;
 }

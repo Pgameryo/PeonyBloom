@@ -44,6 +44,24 @@ public class SceneTests
     }
 
     [Fact]
+    public void BudPetalsNestInsideEachOther()
+    {
+        var s = new Settings();
+        s.Bloom.LoopMode = "together";
+        var q = new Bouquet(s, 42);
+        q.Update(0, new MotionState([.. q.Petals.Select(p => p.Length)], q.LeafCount));
+        foreach (var flower in q.Petals)
+        {
+            var petals = flower.Where(p => p.Part.Type == (int)PartType.Petal).ToArray();
+            var radius = petals.Select(p => p.Part.L * p.Part.Scale / -p.Part.Curl).ToArray();
+            for (int i = 0; i < petals.Length; i++)
+                for (int j = 0; j < i; j++)
+                    Assert.True(petals[i].RingIndex > petals[j].RingIndex ? radius[i] < radius[j] : MathF.Abs(radius[i] - radius[j]) > 0.005f,
+                        $"petals {j} and {i} share a shell");
+        }
+    }
+
+    [Fact]
     public void ShapeVectorsPeakAtOneInEveryDimension()
     {
         var v = GlyphAtlas.ShapeVectors(GlyphAtlas.Rasterize(GlyphAtlas.Resolve("Consolas", 400), 48, 88), 48, 88);
