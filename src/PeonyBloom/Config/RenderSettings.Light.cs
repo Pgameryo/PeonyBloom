@@ -24,7 +24,7 @@ public sealed class LightSettings
     public float Ambient { get; set; } = 0.10f;
     public float Translucency { get; set; } = 0.6f;
     public float Rim { get; set; } = 0.35f;
-    public float EdgeHighlight { get; set; } = 1.0f;
+    public float EdgeHighlight { get; set; } = 0.7f;
     public float Emissive { get; set; } = 2.5f;
     public float LeafGloss { get; set; } = 0.18f;
     public float AoStrength { get; set; } = 0.9f;
@@ -37,8 +37,8 @@ public sealed class LightSettings
 
 public sealed class GlowSettings
 {
-    public float Threshold { get; set; } = 0.85f;
-    public float Intensity { get; set; } = 0.55f;
+    public float Threshold { get; set; } = 1.0f;
+    public float Intensity { get; set; } = 0.4f;
     public int Levels { get; set; } = 6;
     public float Spread { get; set; } = 0.7f;
 }
