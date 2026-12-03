@@ -35,6 +35,7 @@ void main() {
     else {
         float streak = vnoise(vec2(v * 14.0 + p.seed, u * 1.5)) * 0.05 * u;
         float t = 0.6 * pow(u, 1.5) + 0.25 * (1.0 - p.ringDepth01) + 0.12 * edge + (inner ? 0.0 : 0.1) + streak + p.colorJitter;
+        if (p.type == T_PETALOID) t = 0.05 + 0.75 * pow(u, 1.8) + 0.2 * edge + streak + 2.0 * p.colorJitter;
         lab = petalRamp(p.colorBias + saturate(t) * p.colorSpan);
     }
     oAlbedo = vec4(max(oklabToLinear(lab), 0.0), edge);

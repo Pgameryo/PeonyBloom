@@ -8,7 +8,7 @@ namespace PeonyBloom.Render;
 
 public sealed unsafe class GBufferPass
 {
-    public static readonly (int U, int V)[] MeshSizes = [(24, 20), (20, 14), (12, 6), (28, 18), (32, 8)];
+    public static readonly (int U, int V)[] MeshSizes = [(24, 20), (20, 14), (12, 12), (28, 18), (32, 8)];
     readonly GL _gl;
     readonly ShaderProgram _prog;
     readonly (uint vao, uint count)[] _meshes;

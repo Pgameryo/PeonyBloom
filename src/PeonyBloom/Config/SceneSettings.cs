@@ -60,14 +60,14 @@ public sealed class FlowerSettings
         new() { Name = "middle", Count = [9, 10], Length = [0.78f, 0.84f], Width = [0.62f, 0.7f], TiltDegrees = [76, 83], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.065f, Roll = 0.08f },
         new() { Name = "innerMiddle", Count = [9, 10], Length = [0.66f, 0.72f], Width = [0.5f, 0.58f], TiltDegrees = [68, 76], CurlDegrees = -70, Cup = 0.75f, Ruffle = 0.055f, Roll = 0.08f },
         new() { Name = "inner", Count = [10, 12], Length = [0.56f, 0.64f], Width = [0.36f, 0.44f], TiltDegrees = [60, 70], CurlDegrees = -60, Cup = 0.7f, Ruffle = 0.04f, Roll = 0.08f, Crinkle = 0.02f, Fringe = 0.04f },
-        new() { Name = "petaloid", Count = [85, 100], Length = [0.36f, 0.48f], Width = [0.15f, 0.24f], CurlDegrees = -20, Cup = 0.7f, Ruffle = 0.03f, Roll = 0.1f, Crinkle = 0.03f, Fringe = 0.05f },
+        new() { Name = "petaloid", Count = [40, 46], Length = [0.4f, 0.5f], Width = [0.26f, 0.34f], CurlDegrees = -25, Cup = 0.6f, Ruffle = 0.02f, Roll = 0.1f, Crinkle = 0.01f, Fringe = 0.03f },
     ];
     public float BudRadius { get; set; } = 0.36f;
     public float BudWrapDegrees { get; set; } = 198;
     public float DomeRadius { get; set; } = 0.22f;
     public float DomeDegrees { get; set; } = 62;
     public int Sepals { get; set; } = 5;
-    public int[] Stamens { get; set; } = [45, 60];
+    public int[] Stamens { get; set; } = [26, 34];
     public float[] StamenLength { get; set; } = [0.28f, 0.36f];
 }
 

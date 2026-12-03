@@ -304,27 +304,27 @@
       {
         "name": "petaloid",
         "count": [
-          85,
-          100
+          40,
+          46
         ],
         "length": [
-          0.36,
-          0.48
+          0.4,
+          0.5
         ],
         "width": [
-          0.15,
-          0.24
+          0.26,
+          0.34
         ],
         "tiltDegrees": [
           45,
           45
         ],
-        "curlDegrees": -20,
-        "cup": 0.7,
-        "ruffle": 0.03,
+        "curlDegrees": -25,
+        "cup": 0.6,
+        "ruffle": 0.02,
         "roll": 0.1,
-        "crinkle": 0.03,
-        "fringe": 0.05
+        "crinkle": 0.01,
+        "fringe": 0.03
       }
     ],
     "budRadius": 0.36,
@@ -333,8 +333,8 @@
     "domeDegrees": 62,
     "sepals": 5,
     "stamens": [
-      45,
-      60
+      26,
+      34
     ],
     "stamenLength": [
       0.28,
