@@ -70,10 +70,15 @@ public sealed partial class ShaderProgram
             _gl.LinkProgram(prog);
             if (_gl.GetProgram(prog, ProgramPropertyARB.LinkStatus) == 0)
                 throw new InvalidOperationException($"link {_stages[^1].file}: {_gl.GetProgramInfoLog(prog)}");
+            _stamp = Stamp();
             return prog;
         }
-        catch { _gl.DeleteProgram(prog); throw; }
-        finally { _stamp = Stamp(); }
+        catch (Exception e)
+        {
+            _gl.DeleteProgram(prog);
+            if (e is not IOException) _stamp = Stamp();
+            throw;
+        }
     }
 
     public ShaderProgram Use() { _gl.UseProgram(_id); return this; }

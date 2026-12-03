@@ -27,5 +27,5 @@ public struct Rng
     public float Next() => (NextUInt() >> 8) * (1f / (1 << 24));
     public float Range(float a, float b) => a + (b - a) * Next();
     public float Range(float[] r) => Range(r[0], r[1]);
-    public int Int(int a, int b) => a + (int)(NextUInt() % (uint)(b - a + 1));
+    public int Int(int a, int b) => Math.Min(a, b) + (int)(NextUInt() % (uint)(Math.Abs(b - a) + 1));
 }
