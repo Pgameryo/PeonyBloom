@@ -13,6 +13,7 @@ public sealed unsafe class GBufferPass
     readonly ShaderProgram _prog;
     readonly (uint vao, uint count)[] _meshes;
     readonly uint[] _ssbo = new uint[3];
+    readonly List<PartParams> _all = [];
 
     public GBufferPass(GL gl)
     {
@@ -55,9 +56,9 @@ public sealed unsafe class GBufferPass
 
     public void Upload(RenderContext c)
     {
-        var all = new List<PartParams>();
-        foreach (var l in c.Frame.Parts) all.AddRange(l);
-        Upload<PartParams>(0, CollectionsMarshal.AsSpan(all));
+        _all.Clear();
+        foreach (var l in c.Frame.Parts) _all.AddRange(l);
+        Upload<PartParams>(0, CollectionsMarshal.AsSpan(_all));
         Upload<Matrix4x4>(1, CollectionsMarshal.AsSpan(c.Frame.Transforms));
         Upload<Vector4>(2, CollectionsMarshal.AsSpan(c.Frame.StemPoints));
     }

@@ -8,16 +8,16 @@ namespace PeonyBloom.Scene;
 public sealed class World
 {
     public const float Dt = 1f / 120f;
-    readonly Settings _s;
     readonly bool _test;
-    public float Time { get; private set; }
+    double _time;
+    public float Time { get => (float)_time; set => _time = value; }
     public Bouquet Bouquet { get; }
     public MotionState Motion { get; }
     public Simulation Sim { get; }
 
     public World(Settings s, ulong seed, bool testScene)
     {
-        _s = s; _test = testScene;
+        _test = testScene;
         Bouquet = new(s, seed);
         Motion = new([.. Bouquet.Petals.Select(p => p.Length)], Bouquet.LeafCount);
         Sim = new(s, seed, Bouquet, Motion);
@@ -26,7 +26,7 @@ public sealed class World
 
     public void Step(in InputState input, Camera cam, float timeScale = 1)
     {
-        Time += Dt * timeScale;
+        _time += (double)Dt * timeScale * Sim.TimeScale;
         Sim.Step(Dt, input, cam);
         Bouquet.Update(Time, Motion);
     }

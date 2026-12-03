@@ -19,9 +19,10 @@ public sealed class App(Options o)
     Renderer _r = null!;
     World _world = null!;
     InputState _input;
+    readonly Recorder _recorder = new();
     double _acc, _poll;
     float _timeScale = 1;
-    bool _paused;
+    bool _paused, _vertical;
 
     public void Run()
     {
@@ -37,9 +38,10 @@ public sealed class App(Options o)
             VSync = !o.NoVsync && !offline && s.Window.Vsync,
             IsVisible = !offline && !o.Hidden,
         });
-        if (offline) { _win.Initialize(); Setup(); Offline(w, h); _win.Reset(); return; }
-        _win.Load += () => { Setup(); Bind(); };
+        if (offline) { _win.Initialize(); Setup(); if (vertical) _cam.FrameVertical(); Offline(w, h); _win.Reset(); return; }
+        _win.Load += () => { Setup(); Bind(); _world.Bouquet.Intro = _settings.Current.Bloom.Intro; if (vertical) SetVertical(true); if (s.Window.Fullscreen) ToggleFullscreen(); };
         _win.Render += Frame;
+        _win.Closing += _recorder.Stop;
         _win.Run();
     }
 
@@ -92,9 +94,66 @@ public sealed class App(Options o)
         {
             case Key.Escape: _win.Close(); break;
             case Key.P: _paused = !_paused; break;
+            case Key.Space: _world.Time = 0; _world.Bouquet.Intro = _r.Ctx.S.Bloom.Intro; break;
+            case Key.LeftBracket: _timeScale = MathF.Max(_timeScale / 2, 0.125f); break;
+            case Key.RightBracket: _timeScale = MathF.Min(_timeScale * 2, 8); break;
+            case Key.Equal or Key.KeypadAdd: ResizeCells(-1); break;
+            case Key.Minus or Key.KeypadSubtract: ResizeCells(1); break;
+            case Key.Number1: SetPalette("pink"); break;
+            case Key.Number2: SetPalette("reference-blue"); break;
+            case Key.Number3: SetPalette("white"); break;
+            case Key.E: _r.Ctx.Edges = !_r.Ctx.Edges; break;
+            case Key.G: _r.Ctx.Glow = !_r.Ctx.Glow; break;
+            case Key.T: _world.Sim.TextEnabled = !_world.Sim.TextEnabled; break;
+            case Key.W: _world.Sim.WindEnabled = !_world.Sim.WindEnabled; break;
+            case Key.H: _r.Ctx.S.Debug.ShowHud = !_r.Ctx.S.Debug.ShowHud; break;
+            case Key.F or Key.F11: ToggleFullscreen(); break;
+            case Key.V: SetVertical(!_vertical); break;
+            case Key.S: Capture.Png(_r.Ctx, CapturePath("png")); break;
+            case Key.R: _recorder.Toggle(_r.Ctx, CapturePath("mp4")); break;
             case Key.D: _r.Ctx.DebugView = DebugViews.Names[(Array.IndexOf(DebugViews.Names, _r.Ctx.DebugView) + 1) % DebugViews.Names.Length]; break;
         }
     }
+
+    void Reload()
+    {
+        var old = _world;
+        _r.Ctx.S = _settings.Current;
+        _world = new(_settings.Current, o.Seed, o.TestScene) { Time = old.Time };
+        _world.Bouquet.Intro = old.Bouquet.Intro;
+        (_world.Sim.WindEnabled, _world.Sim.TextEnabled) = (old.Sim.WindEnabled, old.Sim.TextEnabled);
+    }
+
+    void SetVertical(bool on)
+    {
+        _vertical = on;
+        var d = new Camera();
+        (_cam.Target, _cam.Distance) = (d.Target, d.Distance);
+        if (on) _cam.FrameVertical();
+        if (_win.WindowState == WindowState.Fullscreen) return;
+        var s = _settings.Current.Window;
+        var size = on ? new Vector2D<int>(1080, 1920) : new(s.Width, s.Height);
+        float fit = Math.Min(1, (_win.Monitor?.Bounds.Size.Y ?? size.Y) * 0.9f / size.Y);
+        _win.Size = new((int)(size.X * fit), (int)(size.Y * fit));
+    }
+
+    void ToggleFullscreen() => _win.WindowState = _win.WindowState == WindowState.Fullscreen ? WindowState.Normal : WindowState.Fullscreen;
+
+    void SetPalette(string name)
+    {
+        if (!_r.Ctx.S.Palette.Ramps.ContainsKey(name)) return;
+        _r.Ctx.S.Palette.Active = name;
+        _world.Sim.ApplySettings(_r.Ctx.S);
+    }
+
+    void ResizeCells(int by)
+    {
+        var r = _r.Ctx.S.Render;
+        r.CellWidth = Math.Clamp(r.CellWidth + by, 4, 16);
+        r.CellHeight = (int)MathF.Round(r.CellWidth * 11 / 6f);
+    }
+
+    static string CapturePath(string ext) => Path.Combine("captures", $"{DateTime.Now:yyyyMMdd-HHmmss}.{ext}");
 
     void Frame(double dt)
     {
@@ -102,7 +161,7 @@ public sealed class App(Options o)
         {
             _poll = 0;
             ShaderProgram.PollReload();
-            if (_settings.Poll()) _r.Ctx.S = _settings.Current;
+            if (_settings.Poll()) Reload();
         }
         var size = _win.FramebufferSize;
         if (size.X == 0 || size.Y == 0) return;
@@ -114,6 +173,7 @@ public sealed class App(Options o)
             _input.LeftClicked = false; _input.Wheel = 0;
         }
         Draw(size.X, size.Y);
+        _recorder.Frame(_r.Ctx, dt);
         _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, _r.Ctx.Final.Fbo);
         _gl.BindFramebuffer(FramebufferTarget.DrawFramebuffer, 0);
         _gl.BlitFramebuffer(0, 0, size.X, size.Y, 0, 0, size.X, size.Y, ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Nearest);
