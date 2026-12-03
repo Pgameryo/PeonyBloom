@@ -6,7 +6,7 @@
       "type": "process",
       "command": "dotnet",
       "args": ["build", "${workspaceFolder}/src/PeonyBloom/PeonyBloom.csproj"],
-      "options": { "env": { "PATH": "${env:ProgramFiles}\dotnet;${env:PATH}" } },
+      "options": { "env": { "PATH": "${env:ProgramFiles}\\dotnet;${env:PATH}" } },
       "problemMatcher": "$msCompile",
       "group": { "kind": "build", "isDefault": true }
     }
