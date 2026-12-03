@@ -46,13 +46,15 @@ public sealed class CursorSettings
 public sealed class TextSettings
 {
     public bool Enabled { get; set; } = true;
+    public string Name { get; set; } = "";
     public string[] Phrases { get; set; } = ["let it bloom", "peony", "soft"];
+    [System.Text.Json.Serialization.JsonIgnore] public string[] Shown => Name.Length > 0 ? [Name] : Phrases ?? [];
     public float Chance { get; set; } = 0.035f;
     public float MinShowSeconds { get; set; } = 3.0f;
     public float MaxShowSeconds { get; set; } = 6.0f;
     public float CooldownSeconds { get; set; } = 9.0f;
     public int MaxConcurrent { get; set; } = 2;
-    public string[] EligibleRings { get; set; } = ["guard", "outerMiddle", "middle"];
+    public string[] EligibleRings { get; set; } = ["guard", "outerMiddle"];
     public float RequireOpenness { get; set; } = 0.85f;
 }
 

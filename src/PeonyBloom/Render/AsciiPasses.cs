@@ -11,6 +11,7 @@ public sealed class AsciiPasses(GL gl)
     readonly ShaderProgram _select = new(gl, "fullscreen.vert", "ascii_select.frag");
     readonly ShaderProgram _compose = new(gl, "fullscreen.vert", "ascii_compose.frag");
     readonly GlyphAtlas _atlas = new(gl);
+    readonly GlyphAtlas _letters = new(gl);
     readonly List<GlyphQuad> _quads = [];
     RenderTarget _cells = Cells(gl), _previous = Cells(gl);
 
@@ -97,8 +98,9 @@ public sealed class AsciiPasses(GL gl)
 
     void Text(RenderContext c)
     {
+        _letters.Ensure(c.S.Render.Font, 700, 36, 66);
         int index = 0;
-        var color = new Vector4(Palette.HexToLinear(c.S.Palette.Ramps[c.S.Palette.Active][^1]) * 1.5f, 1);
+        var color = new Vector4(Palette.HexToLinear(c.S.Palette.Ramps[c.S.Palette.Active][^1]) * 1.3f, 1);
         foreach (var list in c.Frame.Parts)
             foreach (var p in list)
             {
@@ -106,7 +108,7 @@ public sealed class AsciiPasses(GL gl)
                 if (p.TextSlot < 0 || p.TextSlot >= c.Frame.Phrases.Length || p.TextAlpha <= 0) continue;
                 _quads.Clear();
                 foreach (char x in c.Frame.Phrases[p.TextSlot]) _quads.Add(new(0, 0, 0, x, color));
-                _atlas.Draw(c, CollectionsMarshal.AsSpan(_quads), part);
+                _letters.Draw(c, CollectionsMarshal.AsSpan(_quads), part);
             }
     }
 }

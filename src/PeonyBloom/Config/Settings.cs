@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Text.Json;
 
 namespace PeonyBloom.Config;
@@ -29,6 +30,30 @@ public sealed class Settings
     public static Settings Load(string path) =>
         File.Exists(path) ? JsonSerializer.Deserialize<Settings>(File.ReadAllText(path), Json) ?? new() : new();
     public void Save(string path) => File.WriteAllText(path, JsonSerializer.Serialize(this, Json));
+
+    public static string WithName(string json, string name)
+    {
+        var utf8 = Encoding.UTF8.GetBytes(json);
+        var r = new Utf8JsonReader(utf8, new() { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+        string value = JsonSerializer.Serialize(name, Json);
+        string? section = null;
+        int root = 0, text = -1;
+        string Splice(int from, int to, string s) => Encoding.UTF8.GetString(utf8, 0, from) + s + Encoding.UTF8.GetString(utf8, to, utf8.Length - to);
+        while (r.Read())
+        {
+            if (r.TokenType == JsonTokenType.PropertyName && r.CurrentDepth == 1) section = r.GetString();
+            else if (r.TokenType == JsonTokenType.StartObject && r.CurrentDepth == 0) root = (int)r.BytesConsumed;
+            else if (r.TokenType == JsonTokenType.StartObject && r.CurrentDepth == 1 && section == "text") text = (int)r.BytesConsumed;
+            else if (r.TokenType == JsonTokenType.PropertyName && r.CurrentDepth == 2 && section == "text" && r.ValueTextEquals("name"))
+            {
+                r.Read();
+                int from = (int)r.TokenStartIndex;
+                r.Skip();
+                return Splice(from, (int)r.BytesConsumed, value);
+            }
+        }
+        return text >= 0 ? Splice(text, text, $"\n    \"name\": {value},") : Splice(root, root, $"\n  \"text\": {{ \"name\": {value} }},");
+    }
 
     public static string ContentRoot { get; } = FindRoot();
     static string FindRoot([CallerFilePath] string here = "")

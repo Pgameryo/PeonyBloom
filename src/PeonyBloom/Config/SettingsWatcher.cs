@@ -32,6 +32,20 @@ public sealed class SettingsWatcher
         }
     }
 
+    public void SaveName(string name)
+    {
+        Current.Text.Name = name;
+        try
+        {
+            File.WriteAllText(_path, Settings.WithName(File.Exists(_path) ? File.ReadAllText(_path) : "{}", name));
+            _seen = File.GetLastWriteTimeUtc(_path);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            Console.Error.WriteLine($"name not saved: {e.Message}");
+        }
+    }
+
     public static void Check(Settings s)
     {
         var p = s.Palette;

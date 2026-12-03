@@ -33,12 +33,14 @@ public sealed class Simulation
 
     public void ApplySettings(Settings s)
     {
-        if (!(s.Text.Phrases ?? []).SequenceEqual(_s.Text.Phrases ?? [])) _text.Clear();
+        if (!s.Text.Shown.SequenceEqual(_s.Text.Shown)) _text.Clear();
         _s = s;
         Parse(s.Cursor.LightColor, ref _light);
         Parse(s.Palette.Stamen[^1], ref _gold);
         if (s.Palette.Ramps.TryGetValue(s.Palette.Active, out var ramp)) Parse(ramp[^1], ref _pink);
     }
+
+    public void ShowText() { TextEnabled = true; _text.ShowNow(); }
 
     static void Parse(string hex, ref Vector3 color)
     {
@@ -64,14 +66,14 @@ public sealed class Simulation
         _plants.Step(dt, _wind, _s.Wind, _cursor, cs);
         _falling.Step(dt, _wind, cs, _motes, _pink);
         _motes.Step(dt, _wind, _s.Wind.Pollen, _gold, _pink);
-        _text.Step(dt, _s, TextEnabled, cam, input.Viewport.Y > 0 ? input.Viewport.Y : 1080);
+        _text.Step(dt, _s, TextEnabled, cam);
     }
 
     public void Emit(SceneFrame frame, Camera cam)
     {
         _falling.Emit(frame);
         _motes.Emit(frame);
-        frame.Phrases = _s.Text.Phrases ?? [];
+        frame.Phrases = _s.Text.Shown;
         frame.CursorLightPos = _cursor.Position;
         frame.CursorLightRadius = _s.Cursor.LightRadius;
         float boost = _s.Cursor.LightSpeedBoost * MathF.Min(_cursor.Velocity.Length() / 200, 1);

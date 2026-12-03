@@ -25,6 +25,7 @@ In VS Code, press F5.
 | `[` `]` | Slower / faster |
 | `+` `-` | Smaller / larger characters |
 | `1` `2` `3` | Pink / blue / white |
+| `N` | Choose the name shown on the petals |
 | `E` `G` `T` `W` | Outlines, glow, text, wind on or off |
 | `F` / `V` | Fullscreen / vertical 9:16 |
 | `S` / `R` | Save a screenshot / record an MP4 (needs [ffmpeg](https://ffmpeg.org) on PATH), into `captures/` |

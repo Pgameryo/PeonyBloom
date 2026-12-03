@@ -39,8 +39,8 @@ public sealed unsafe class GlyphAtlas(GL gl)
         gl.PixelStore(PixelStoreParameter.UnpackAlignment, 1);
         fixed (byte* p = Rasterize(face, cellW, cellH))
             gl.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.R8, (uint)(cellW * Count), (uint)cellH, 0, PixelFormat.Red, PixelType.UnsignedByte, p);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLEnum.Nearest);
-        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)GLEnum.Nearest);
+        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)GLEnum.Linear);
+        gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)GLEnum.Linear);
         return true;
     }
 

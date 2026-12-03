@@ -449,6 +449,7 @@
   },
   "text": {
     "enabled": true,
+    "name": "",
     "phrases": [
       "let it bloom",
       "peony",
@@ -461,8 +462,7 @@
     "maxConcurrent": 2,
     "eligibleRings": [
       "guard",
-      "outerMiddle",
-      "middle"
+      "outerMiddle"
     ],
     "requireOpenness": 0.85
   },

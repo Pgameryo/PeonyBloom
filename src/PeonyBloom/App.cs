@@ -25,6 +25,7 @@ public sealed class App(Options o)
     double _acc, _poll;
     float _timeScale = 1;
     bool _paused, _vertical;
+    string? _typing;
 
     public void Run()
     {
@@ -77,14 +78,16 @@ public sealed class App(Options o)
         _r.Ctx.Time = _world.Time;
         _r.Render(w, h);
         var r = _r.Ctx.S.Render;
-        if (_r.Ctx.S.Debug.ShowHud)
+        if (_typing != null)
+            _hud.Draw(_r.Ctx, [$"Name: {_typing}_", "Enter saves, Esc cancels. Leave it empty for random words."]);
+        else if (_r.Ctx.S.Debug.ShowHud)
             _hud.Draw(_r.Ctx, [$"{1 / _frameTime:F0} fps  {_frameTime * 1000:F1} ms", $"{w / r.CellWidth} x {h / r.CellHeight} cells  speed x{_timeScale}", _r.Ctx.DebugView]);
     }
 
     void Bind()
     {
         var input = _win.CreateInput();
-        foreach (var k in input.Keyboards) k.KeyDown += (_, key, _) => OnKey(key);
+        foreach (var k in input.Keyboards) { k.KeyDown += (_, key, _) => OnKey(key); k.KeyChar += (_, c) => OnChar(c); }
         foreach (var m in input.Mice)
         {
             m.MouseMove += (_, p) => { _input.Mouse = p; _input.HasMouse = true; };
@@ -94,8 +97,26 @@ public sealed class App(Options o)
         }
     }
 
+    void OnChar(char c)
+    {
+        if (_typing == null) { if (c is 'n' or 'N') _typing = ""; }
+        else if (c is >= ' ' and <= '~' && _typing.Length < 16) _typing += c;
+    }
+
     void OnKey(Key key)
     {
+        if (_typing != null)
+        {
+            if (key == Key.Backspace && _typing.Length > 0) _typing = _typing[..^1];
+            else if (key == Key.Escape) _typing = null;
+            else if (key is Key.Enter or Key.KeypadEnter)
+            {
+                _settings.SaveName(_typing.Trim());
+                _typing = null;
+                _world.Sim.ShowText();
+            }
+            return;
+        }
         switch (key)
         {
             case Key.Escape: _win.Close(); break;

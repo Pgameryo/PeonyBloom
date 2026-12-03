@@ -77,6 +77,22 @@ public class SceneTests
         Assert.Throws<FormatException>(() => SettingsWatcher.Check(s));
     }
 
+    [Theory]
+    [InlineData("{ // mine\n \"text\": { \"chance\": 1, \"name\": \"old\" }, \"window\": { \"width\": 800 } }")]
+    [InlineData("{ // mine\n \"text\": { \"chance\": 1 }, \"window\": { \"width\": 800 } }")]
+    [InlineData("{ // mine\n \"window\": { \"width\": 800 } }")]
+    [InlineData("{}")]
+    public void SavingTheNameKeepsTheRestOfTheFile(string before)
+    {
+        string path = Path.GetTempFileName(), after = Settings.WithName(Settings.WithName(before, "x"), "Ana \"B\"");
+        File.WriteAllText(path, after);
+        var s = Settings.Load(path);
+        File.Delete(path);
+        Assert.Equal("Ana \"B\"", s.Text.Name);
+        Assert.Equal(before.Contains("800") ? 800 : 1920, s.Window.Width);
+        Assert.Equal(before.Contains("// mine"), after.Contains("// mine"));
+    }
+
     [Fact]
     public void SameSeedAndTimeGiveTheSameImage()
     {
