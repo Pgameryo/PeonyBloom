@@ -2,7 +2,7 @@
 
 Three peonies that bloom, sway in the wind and react to your mouse, drawn in real time with coloured ASCII characters. C# and OpenGL.
 
-![Two open peonies and a bud drawn in pink and green ASCII characters](docs/preview.png)
+![Three peonies drawn in pink, white and green ASCII characters, one with a word on a petal](docs/preview.png)
 
 ## Run it
 
@@ -41,6 +41,10 @@ Colours, flower shapes, wind and the words that sometimes appear on petals are a
 ```
 dotnet test
 ```
+
+## License
+
+[MIT](LICENSE)
 
 ## Credits
 

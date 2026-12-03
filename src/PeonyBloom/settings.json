@@ -461,8 +461,7 @@
     "cooldownSeconds": 9,
     "maxConcurrent": 2,
     "eligibleRings": [
-      "guard",
-      "outerMiddle"
+      "guard"
     ],
     "requireOpenness": 0.85
   },

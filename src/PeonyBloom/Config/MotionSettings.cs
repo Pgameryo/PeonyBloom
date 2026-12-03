@@ -54,7 +54,7 @@ public sealed class TextSettings
     public float MaxShowSeconds { get; set; } = 6.0f;
     public float CooldownSeconds { get; set; } = 9.0f;
     public int MaxConcurrent { get; set; } = 2;
-    public string[] EligibleRings { get; set; } = ["guard", "outerMiddle"];
+    public string[] EligibleRings { get; set; } = ["guard"];
     public float RequireOpenness { get; set; } = 0.85f;
 }
 

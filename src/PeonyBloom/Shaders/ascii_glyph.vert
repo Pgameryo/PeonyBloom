@@ -21,7 +21,7 @@ vec4 onPetal(Part p, float s, float h) {
 
 vec4 letter(int k, vec2 corner) {
     Part p = parts[uPart];
-    float len = p.L * p.scale, width = min(0.16 * len, 1.5 * p.W * p.scale / float(uCount)), height = width * uCell.y / uCell.x;
+    float len = p.L * p.scale, width = min(0.16 * len, 1.2 * p.W * p.scale / float(uCount)), height = width * uCell.y / uCell.x;
     float mid = 0.72 * len;
     vec4 c = onPetal(p, 0.0, mid), r = onPetal(p, 0.3, mid), t = onPetal(p, 0.0, mid + 0.3);
     float right = sign(r.x / r.w - c.x / c.w), up = sign(t.y / t.w - c.y / c.w);
